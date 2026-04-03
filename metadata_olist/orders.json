@@ -1,0 +1,65 @@
+{
+  "table_catalog": "raw_data",
+  "table_schema": "olist",
+  "table_name": "orders",
+  "table_type": "MANAGED",
+  "table_comment": "Contém o status do pedido e todos os timestamps desde a compra até a entrega ao cliente.",
+  "columns": [
+    {
+      "column_name": "order_id",
+      "ordinal_position": 0,
+      "data_type": "STRING",
+      "is_nullable": "YES",
+      "comment": "Chave primária (identificador único) do pedido."
+    },
+    {
+      "column_name": "customer_id",
+      "ordinal_position": 1,
+      "data_type": "STRING",
+      "is_nullable": "YES",
+      "comment": "Chave estrangeira para a tabela de clientes. Identifica o cliente que fez o pedido."
+    },
+    {
+      "column_name": "order_status",
+      "ordinal_position": 2,
+      "data_type": "STRING",
+      "is_nullable": "YES",
+      "comment": "Status atual do pedido, por exemplo: entregue, faturado, enviado, cancelado."
+    },
+    {
+      "column_name": "order_purchase_timestamp",
+      "ordinal_position": 3,
+      "data_type": "TIMESTAMP",
+      "is_nullable": "YES",
+      "comment": "Data e hora em que a compra foi realizada pelo cliente."
+    },
+    {
+      "column_name": "order_approved_at",
+      "ordinal_position": 4,
+      "data_type": "TIMESTAMP",
+      "is_nullable": "YES",
+      "comment": "Data e hora em que o pagamento do pedido foi aprovado."
+    },
+    {
+      "column_name": "order_delivered_carrier_date",
+      "ordinal_position": 5,
+      "data_type": "TIMESTAMP",
+      "is_nullable": "YES",
+      "comment": "Data e hora em que o pedido foi postado ou entregue à transportadora."
+    },
+    {
+      "column_name": "order_delivered_customer_date",
+      "ordinal_position": 6,
+      "data_type": "TIMESTAMP",
+      "is_nullable": "YES",
+      "comment": "Data e hora real em que o pedido foi entregue ao cliente."
+    },
+    {
+      "column_name": "order_estimated_delivery_date",
+      "ordinal_position": 7,
+      "data_type": "TIMESTAMP",
+      "is_nullable": "YES",
+      "comment": "Data de entrega estimada informada ao cliente no momento da compra."
+    }
+  ]
+}

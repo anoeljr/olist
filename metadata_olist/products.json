@@ -1,0 +1,72 @@
+{
+  "table_catalog": "raw_data",
+  "table_schema": "olist",
+  "table_name": "products",
+  "table_type": "MANAGED",
+  "table_comment": "Contém os dados cadastrais e atributos físicos dos produtos vendidos na Olist.",
+  "columns": [
+    {
+      "column_name": "product_id",
+      "ordinal_position": 0,
+      "data_type": "STRING",
+      "is_nullable": "YES",
+      "comment": "Chave primária (identificador único) do produto."
+    },
+    {
+      "column_name": "product_category_name",
+      "ordinal_position": 1,
+      "data_type": "STRING",
+      "is_nullable": "YES",
+      "comment": "Categoria principal do produto em português."
+    },
+    {
+      "column_name": "product_name_lenght",
+      "ordinal_position": 2,
+      "data_type": "LONG",
+      "is_nullable": "YES",
+      "comment": "Número de caracteres extraídos do nome ou título do produto."
+    },
+    {
+      "column_name": "product_description_lenght",
+      "ordinal_position": 3,
+      "data_type": "LONG",
+      "is_nullable": "YES",
+      "comment": "Número de caracteres extraídos da descrição do produto."
+    },
+    {
+      "column_name": "product_photos_qty",
+      "ordinal_position": 4,
+      "data_type": "LONG",
+      "is_nullable": "YES",
+      "comment": "Quantidade de fotos publicadas no anúncio do produto."
+    },
+    {
+      "column_name": "product_weight_g",
+      "ordinal_position": 5,
+      "data_type": "LONG",
+      "is_nullable": "YES",
+      "comment": "Peso físico do produto medido em gramas."
+    },
+    {
+      "column_name": "product_length_cm",
+      "ordinal_position": 6,
+      "data_type": "LONG",
+      "is_nullable": "YES",
+      "comment": "Comprimento físico do produto medido em centímetros."
+    },
+    {
+      "column_name": "product_height_cm",
+      "ordinal_position": 7,
+      "data_type": "LONG",
+      "is_nullable": "YES",
+      "comment": "Altura física do produto medida em centímetros."
+    },
+    {
+      "column_name": "product_width_cm",
+      "ordinal_position": 8,
+      "data_type": "LONG",
+      "is_nullable": "YES",
+      "comment": "Largura física do produto medida em centímetros."
+    }
+  ]
+}

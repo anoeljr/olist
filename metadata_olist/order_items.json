@@ -1,0 +1,58 @@
+{
+  "table_catalog": "raw_data",
+  "table_schema": "olist",
+  "table_name": "order_items",
+  "table_type": "MANAGED",
+  "table_comment": "Contém os detalhes de cada item dentro de um pedido. Um pedido pode conter múltiplos itens, e cada item pode ser fornecido por um vendedor diferente.",
+  "columns": [
+    {
+      "column_name": "order_id",
+      "ordinal_position": 0,
+      "data_type": "STRING",
+      "is_nullable": "YES",
+      "comment": "Chave estrangeira para a tabela de pedidos."
+    },
+    {
+      "column_name": "order_item_id",
+      "ordinal_position": 1,
+      "data_type": "LONG",
+      "is_nullable": "YES",
+      "comment": "Número sequencial que identifica a quantidade de itens incluídos no mesmo pedido."
+    },
+    {
+      "column_name": "product_id",
+      "ordinal_position": 2,
+      "data_type": "STRING",
+      "is_nullable": "YES",
+      "comment": "Chave estrangeira para a tabela de produtos. Identifica o produto comprado."
+    },
+    {
+      "column_name": "seller_id",
+      "ordinal_position": 3,
+      "data_type": "STRING",
+      "is_nullable": "YES",
+      "comment": "Chave estrangeira para a tabela de vendedores. Identifica o lojista que vendeu o item."
+    },
+    {
+      "column_name": "shipping_limit_date",
+      "ordinal_position": 4,
+      "data_type": "TIMESTAMP",
+      "is_nullable": "YES",
+      "comment": "Data limite para o vendedor enviar o produto para a transportadora."
+    },
+    {
+      "column_name": "price",
+      "ordinal_position": 5,
+      "data_type": "DOUBLE",
+      "is_nullable": "YES",
+      "comment": "Preço do item (produto)."
+    },
+    {
+      "column_name": "freight_value",
+      "ordinal_position": 6,
+      "data_type": "DOUBLE",
+      "is_nullable": "YES",
+      "comment": "Valor do frete cobrado para aquele item específico."
+    }
+  ]
+}

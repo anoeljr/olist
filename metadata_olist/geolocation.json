@@ -1,0 +1,44 @@
+{
+  "table_catalog": "raw_data",
+  "table_schema": "olist",
+  "table_name": "geolocation",
+  "table_type": "MANAGED",
+  "table_comment": "Contém o mapeamento de coordenadas geográficas para os prefixos de CEP brasileiros.",
+  "columns": [
+    {
+      "column_name": "geolocation_zip_code_prefix",
+      "ordinal_position": 0,
+      "data_type": "STRING",
+      "is_nullable": "YES",
+      "comment": "Primeiros 5 dígitos do CEP."
+    },
+    {
+      "column_name": "geolocation_lat",
+      "ordinal_position": 1,
+      "data_type": "DOUBLE",
+      "is_nullable": "YES",
+      "comment": "Coordenada de latitude correspondente ao CEP. "
+    },
+    {
+      "column_name": "geolocation_lng",
+      "ordinal_position": 2,
+      "data_type": "DOUBLE",
+      "is_nullable": "YES",
+      "comment": "Coordenada de longitude correspondente ao CEP."
+    },
+    {
+      "column_name": "geolocation_city",
+      "ordinal_position": 3,
+      "data_type": "STRING",
+      "is_nullable": "YES",
+      "comment": "Nome da cidade referente ao CEP."
+    },
+    {
+      "column_name": "geolocation_state",
+      "ordinal_position": 4,
+      "data_type": "STRING",
+      "is_nullable": "YES",
+      "comment": "Estado (UF) referente ao CEP."
+    }
+  ]
+}

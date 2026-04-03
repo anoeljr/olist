@@ -1,0 +1,37 @@
+{
+  "table_catalog": "raw_data",
+  "table_schema": "olist",
+  "table_name": "sellers",
+  "table_type": "MANAGED",
+  "table_comment": "Contém as informações dos lojistas parceiros que faturam e enviam os pedidos através da plataforma Olist.",
+  "columns": [
+    {
+      "column_name": "seller_id",
+      "ordinal_position": 0,
+      "data_type": "STRING",
+      "is_nullable": "YES",
+      "comment": "Chave primária (identificador único) do vendedor."
+    },
+    {
+      "column_name": "seller_zip_code_prefix",
+      "ordinal_position": 1,
+      "data_type": "STRING",
+      "is_nullable": "YES",
+      "comment": "Primeiros 5 dígitos do CEP do vendedor."
+    },
+    {
+      "column_name": "seller_city",
+      "ordinal_position": 2,
+      "data_type": "STRING",
+      "is_nullable": "YES",
+      "comment": "Cidade de origem do vendedor."
+    },
+    {
+      "column_name": "seller_state",
+      "ordinal_position": 3,
+      "data_type": "STRING",
+      "is_nullable": "YES",
+      "comment": "Estado (UF) de origem do vendedor."
+    }
+  ]
+}

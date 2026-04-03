@@ -1,0 +1,58 @@
+{
+  "table_catalog": "raw_data",
+  "table_schema": "olist",
+  "table_name": "order_reviews",
+  "table_type": "MANAGED",
+  "table_comment": "Contém os dados das avaliações feitas pelos clientes após receberem o produto ou após o vencimento do prazo de entrega.",
+  "columns": [
+    {
+      "column_name": "review_id",
+      "ordinal_position": 0,
+      "data_type": "STRING",
+      "is_nullable": "YES",
+      "comment": "Identificador único da avaliação."
+    },
+    {
+      "column_name": "order_id",
+      "ordinal_position": 1,
+      "data_type": "STRING",
+      "is_nullable": "YES",
+      "comment": "Chave estrangeira para a tabela de pedidos."
+    },
+    {
+      "column_name": "review_score",
+      "ordinal_position": 2,
+      "data_type": "LONG",
+      "is_nullable": "YES",
+      "comment": "Nota de satisfação dada pelo cliente em escala de 1 a 5."
+    },
+    {
+      "column_name": "review_comment_title",
+      "ordinal_position": 3,
+      "data_type": "STRING",
+      "is_nullable": "YES",
+      "comment": "Título do comentário deixado pelo cliente."
+    },
+    {
+      "column_name": "review_comment_message",
+      "ordinal_position": 4,
+      "data_type": "STRING",
+      "is_nullable": "YES",
+      "comment": "Mensagem de texto deixada pelo cliente."
+    },
+    {
+      "column_name": "review_creation_date",
+      "ordinal_position": 5,
+      "data_type": "TIMESTAMP",
+      "is_nullable": "YES",
+      "comment": "Data em que a pesquisa de satisfação foi enviada ao cliente."
+    },
+    {
+      "column_name": "review_answer_timestamp",
+      "ordinal_position": 6,
+      "data_type": "TIMESTAMP",
+      "is_nullable": "YES",
+      "comment": "Data e hora em que o cliente respondeu à pesquisa de satisfação."
+    }
+  ]
+}

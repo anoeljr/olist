@@ -1,0 +1,447 @@
+[
+  {
+    "table_catalog": "raw_data",
+    "table_schema": "olist",
+    "table_name": "customers",
+    "table_type": "MANAGED",
+    "table_comment": "Contém informações sobre o cliente e sua localização. No sistema da Olist, cada pedido recebe um \\`customer_id\\` único, mesmo que seja o mesmo cliente comprando novamente. O \\`customer_unique_id\\` é o identificador real da pessoa.",
+    "columns": [
+      {
+        "column_name": "customer_id",
+        "ordinal_position": 0,
+        "data_type": "STRING",
+        "is_nullable": "YES",
+        "comment": "Chave primária do cliente para o pedido específico. Cada pedido tem um `customer_id` único. "
+      },
+      {
+        "column_name": "customer_unique_id",
+        "ordinal_position": 1,
+        "data_type": "STRING",
+        "is_nullable": "YES",
+        "comment": "Identificador único do cliente (uma pessoa pode ter vários `customer_id` se fizer várias compras)."
+      },
+      {
+        "column_name": "customer_zip_code_prefix",
+        "ordinal_position": 2,
+        "data_type": "STRING",
+        "is_nullable": "YES",
+        "comment": "Primeiros 5 dígitos do CEP do cliente."
+      },
+      {
+        "column_name": "customer_city",
+        "ordinal_position": 3,
+        "data_type": "STRING",
+        "is_nullable": "YES",
+        "comment": "Cidade de residência do cliente."
+      },
+      {
+        "column_name": "customer_state",
+        "ordinal_position": 4,
+        "data_type": "STRING",
+        "is_nullable": "YES",
+        "comment": "Estado (UF) de residência do cliente."
+      }
+    ]
+  },
+  {
+    "table_catalog": "raw_data",
+    "table_schema": "olist",
+    "table_name": "geolocation",
+    "table_type": "MANAGED",
+    "table_comment": "Contém o mapeamento de coordenadas geográficas para os prefixos de CEP brasileiros.",
+    "columns": [
+      {
+        "column_name": "geolocation_zip_code_prefix",
+        "ordinal_position": 0,
+        "data_type": "STRING",
+        "is_nullable": "YES",
+        "comment": "Primeiros 5 dígitos do CEP."
+      },
+      {
+        "column_name": "geolocation_lat",
+        "ordinal_position": 1,
+        "data_type": "DOUBLE",
+        "is_nullable": "YES",
+        "comment": "Coordenada de latitude correspondente ao CEP. "
+      },
+      {
+        "column_name": "geolocation_lng",
+        "ordinal_position": 2,
+        "data_type": "DOUBLE",
+        "is_nullable": "YES",
+        "comment": "Coordenada de longitude correspondente ao CEP."
+      },
+      {
+        "column_name": "geolocation_city",
+        "ordinal_position": 3,
+        "data_type": "STRING",
+        "is_nullable": "YES",
+        "comment": "Nome da cidade referente ao CEP."
+      },
+      {
+        "column_name": "geolocation_state",
+        "ordinal_position": 4,
+        "data_type": "STRING",
+        "is_nullable": "YES",
+        "comment": "Estado (UF) referente ao CEP."
+      }
+    ]
+  },
+  {
+    "table_catalog": "raw_data",
+    "table_schema": "olist",
+    "table_name": "order_items",
+    "table_type": "MANAGED",
+    "table_comment": "Contém os detalhes de cada item dentro de um pedido. Um pedido pode conter múltiplos itens, e cada item pode ser fornecido por um vendedor diferente.",
+    "columns": [
+      {
+        "column_name": "order_id",
+        "ordinal_position": 0,
+        "data_type": "STRING",
+        "is_nullable": "YES",
+        "comment": "Chave estrangeira para a tabela de pedidos."
+      },
+      {
+        "column_name": "order_item_id",
+        "ordinal_position": 1,
+        "data_type": "LONG",
+        "is_nullable": "YES",
+        "comment": "Número sequencial que identifica a quantidade de itens incluídos no mesmo pedido."
+      },
+      {
+        "column_name": "product_id",
+        "ordinal_position": 2,
+        "data_type": "STRING",
+        "is_nullable": "YES",
+        "comment": "Chave estrangeira para a tabela de produtos. Identifica o produto comprado."
+      },
+      {
+        "column_name": "seller_id",
+        "ordinal_position": 3,
+        "data_type": "STRING",
+        "is_nullable": "YES",
+        "comment": "Chave estrangeira para a tabela de vendedores. Identifica o lojista que vendeu o item."
+      },
+      {
+        "column_name": "shipping_limit_date",
+        "ordinal_position": 4,
+        "data_type": "TIMESTAMP",
+        "is_nullable": "YES",
+        "comment": "Data limite para o vendedor enviar o produto para a transportadora."
+      },
+      {
+        "column_name": "price",
+        "ordinal_position": 5,
+        "data_type": "DOUBLE",
+        "is_nullable": "YES",
+        "comment": "Preço do item (produto)."
+      },
+      {
+        "column_name": "freight_value",
+        "ordinal_position": 6,
+        "data_type": "DOUBLE",
+        "is_nullable": "YES",
+        "comment": "Valor do frete cobrado para aquele item específico."
+      }
+    ]
+  },
+  {
+    "table_catalog": "raw_data",
+    "table_schema": "olist",
+    "table_name": "order_payments",
+    "table_type": "MANAGED",
+    "table_comment": "Contém informações sobre como o cliente pagou pelo pedido. Um pedido pode ter mais de um método de pagamento.",
+    "columns": [
+      {
+        "column_name": "order_id",
+        "ordinal_position": 0,
+        "data_type": "STRING",
+        "is_nullable": "YES",
+        "comment": "Chave estrangeira para a tabela de pedidos."
+      },
+      {
+        "column_name": "payment_sequential",
+        "ordinal_position": 1,
+        "data_type": "LONG",
+        "is_nullable": "YES",
+        "comment": "Sequência do pagamento, caso o cliente use mais de um método de pagamento para o mesmo pedido."
+      },
+      {
+        "column_name": "payment_type",
+        "ordinal_position": 2,
+        "data_type": "STRING",
+        "is_nullable": "YES",
+        "comment": "Método de pagamento escolhido, por exemplo: credit_card, boleto, voucher, debit_card."
+      },
+      {
+        "column_name": "payment_installments",
+        "ordinal_position": 3,
+        "data_type": "LONG",
+        "is_nullable": "YES",
+        "comment": "Número de parcelas escolhidas pelo cliente."
+      },
+      {
+        "column_name": "payment_value",
+        "ordinal_position": 4,
+        "data_type": "DOUBLE",
+        "is_nullable": "YES",
+        "comment": "Valor total pago ou valor da parcela, se houver múltiplos pagamentos."
+      }
+    ]
+  },
+  {
+    "table_catalog": "raw_data",
+    "table_schema": "olist",
+    "table_name": "order_reviews",
+    "table_type": "MANAGED",
+    "table_comment": "Contém os dados das avaliações feitas pelos clientes após receberem o produto ou após o vencimento do prazo de entrega.",
+    "columns": [
+      {
+        "column_name": "review_id",
+        "ordinal_position": 0,
+        "data_type": "STRING",
+        "is_nullable": "YES",
+        "comment": "Identificador único da avaliação."
+      },
+      {
+        "column_name": "order_id",
+        "ordinal_position": 1,
+        "data_type": "STRING",
+        "is_nullable": "YES",
+        "comment": "Chave estrangeira para a tabela de pedidos."
+      },
+      {
+        "column_name": "review_score",
+        "ordinal_position": 2,
+        "data_type": "LONG",
+        "is_nullable": "YES",
+        "comment": "Nota de satisfação dada pelo cliente em escala de 1 a 5."
+      },
+      {
+        "column_name": "review_comment_title",
+        "ordinal_position": 3,
+        "data_type": "STRING",
+        "is_nullable": "YES",
+        "comment": "Título do comentário deixado pelo cliente."
+      },
+      {
+        "column_name": "review_comment_message",
+        "ordinal_position": 4,
+        "data_type": "STRING",
+        "is_nullable": "YES",
+        "comment": "Mensagem de texto deixada pelo cliente."
+      },
+      {
+        "column_name": "review_creation_date",
+        "ordinal_position": 5,
+        "data_type": "TIMESTAMP",
+        "is_nullable": "YES",
+        "comment": "Data em que a pesquisa de satisfação foi enviada ao cliente."
+      },
+      {
+        "column_name": "review_answer_timestamp",
+        "ordinal_position": 6,
+        "data_type": "TIMESTAMP",
+        "is_nullable": "YES",
+        "comment": "Data e hora em que o cliente respondeu à pesquisa de satisfação."
+      }
+    ]
+  },
+  {
+    "table_catalog": "raw_data",
+    "table_schema": "olist",
+    "table_name": "orders",
+    "table_type": "MANAGED",
+    "table_comment": "Contém o status do pedido e todos os timestamps desde a compra até a entrega ao cliente.",
+    "columns": [
+      {
+        "column_name": "order_id",
+        "ordinal_position": 0,
+        "data_type": "STRING",
+        "is_nullable": "YES",
+        "comment": "Chave primária (identificador único) do pedido."
+      },
+      {
+        "column_name": "customer_id",
+        "ordinal_position": 1,
+        "data_type": "STRING",
+        "is_nullable": "YES",
+        "comment": "Chave estrangeira para a tabela de clientes. Identifica o cliente que fez o pedido."
+      },
+      {
+        "column_name": "order_status",
+        "ordinal_position": 2,
+        "data_type": "STRING",
+        "is_nullable": "YES",
+        "comment": "Status atual do pedido, por exemplo: entregue, faturado, enviado, cancelado."
+      },
+      {
+        "column_name": "order_purchase_timestamp",
+        "ordinal_position": 3,
+        "data_type": "TIMESTAMP",
+        "is_nullable": "YES",
+        "comment": "Data e hora em que a compra foi realizada pelo cliente."
+      },
+      {
+        "column_name": "order_approved_at",
+        "ordinal_position": 4,
+        "data_type": "TIMESTAMP",
+        "is_nullable": "YES",
+        "comment": "Data e hora em que o pagamento do pedido foi aprovado."
+      },
+      {
+        "column_name": "order_delivered_carrier_date",
+        "ordinal_position": 5,
+        "data_type": "TIMESTAMP",
+        "is_nullable": "YES",
+        "comment": "Data e hora em que o pedido foi postado ou entregue à transportadora."
+      },
+      {
+        "column_name": "order_delivered_customer_date",
+        "ordinal_position": 6,
+        "data_type": "TIMESTAMP",
+        "is_nullable": "YES",
+        "comment": "Data e hora real em que o pedido foi entregue ao cliente."
+      },
+      {
+        "column_name": "order_estimated_delivery_date",
+        "ordinal_position": 7,
+        "data_type": "TIMESTAMP",
+        "is_nullable": "YES",
+        "comment": "Data de entrega estimada informada ao cliente no momento da compra."
+      }
+    ]
+  },
+  {
+    "table_catalog": "raw_data",
+    "table_schema": "olist",
+    "table_name": "product_category_name_translation",
+    "table_type": "MANAGED",
+    "table_comment": "Tabela auxiliar que traduz os nomes das categorias de produtos do português para o inglês.",
+    "columns": [
+      {
+        "column_name": "product_category_name",
+        "ordinal_position": 0,
+        "data_type": "STRING",
+        "is_nullable": "YES",
+        "comment": "Nome da categoria do produto em português. Chave de ligação com a tabela de produtos."
+      },
+      {
+        "column_name": "product_category_name_english",
+        "ordinal_position": 1,
+        "data_type": "STRING",
+        "is_nullable": "YES",
+        "comment": "Nome da categoria do produto traduzido para o inglês."
+      }
+    ]
+  },
+  {
+    "table_catalog": "raw_data",
+    "table_schema": "olist",
+    "table_name": "products",
+    "table_type": "MANAGED",
+    "table_comment": "Contém os dados cadastrais e atributos físicos dos produtos vendidos na Olist.",
+    "columns": [
+      {
+        "column_name": "product_id",
+        "ordinal_position": 0,
+        "data_type": "STRING",
+        "is_nullable": "YES",
+        "comment": "Chave primária (identificador único) do produto."
+      },
+      {
+        "column_name": "product_category_name",
+        "ordinal_position": 1,
+        "data_type": "STRING",
+        "is_nullable": "YES",
+        "comment": "Categoria principal do produto em português."
+      },
+      {
+        "column_name": "product_name_lenght",
+        "ordinal_position": 2,
+        "data_type": "LONG",
+        "is_nullable": "YES",
+        "comment": "Número de caracteres extraídos do nome ou título do produto."
+      },
+      {
+        "column_name": "product_description_lenght",
+        "ordinal_position": 3,
+        "data_type": "LONG",
+        "is_nullable": "YES",
+        "comment": "Número de caracteres extraídos da descrição do produto."
+      },
+      {
+        "column_name": "product_photos_qty",
+        "ordinal_position": 4,
+        "data_type": "LONG",
+        "is_nullable": "YES",
+        "comment": "Quantidade de fotos publicadas no anúncio do produto."
+      },
+      {
+        "column_name": "product_weight_g",
+        "ordinal_position": 5,
+        "data_type": "LONG",
+        "is_nullable": "YES",
+        "comment": "Peso físico do produto medido em gramas."
+      },
+      {
+        "column_name": "product_length_cm",
+        "ordinal_position": 6,
+        "data_type": "LONG",
+        "is_nullable": "YES",
+        "comment": "Comprimento físico do produto medido em centímetros."
+      },
+      {
+        "column_name": "product_height_cm",
+        "ordinal_position": 7,
+        "data_type": "LONG",
+        "is_nullable": "YES",
+        "comment": "Altura física do produto medida em centímetros."
+      },
+      {
+        "column_name": "product_width_cm",
+        "ordinal_position": 8,
+        "data_type": "LONG",
+        "is_nullable": "YES",
+        "comment": "Largura física do produto medida em centímetros."
+      }
+    ]
+  },
+  {
+    "table_catalog": "raw_data",
+    "table_schema": "olist",
+    "table_name": "sellers",
+    "table_type": "MANAGED",
+    "table_comment": "Contém as informações dos lojistas parceiros que faturam e enviam os pedidos através da plataforma Olist.",
+    "columns": [
+      {
+        "column_name": "seller_id",
+        "ordinal_position": 0,
+        "data_type": "STRING",
+        "is_nullable": "YES",
+        "comment": "Chave primária (identificador único) do vendedor."
+      },
+      {
+        "column_name": "seller_zip_code_prefix",
+        "ordinal_position": 1,
+        "data_type": "STRING",
+        "is_nullable": "YES",
+        "comment": "Primeiros 5 dígitos do CEP do vendedor."
+      },
+      {
+        "column_name": "seller_city",
+        "ordinal_position": 2,
+        "data_type": "STRING",
+        "is_nullable": "YES",
+        "comment": "Cidade de origem do vendedor."
+      },
+      {
+        "column_name": "seller_state",
+        "ordinal_position": 3,
+        "data_type": "STRING",
+        "is_nullable": "YES",
+        "comment": "Estado (UF) de origem do vendedor."
+      }
+    ]
+  }
+]

@@ -1,0 +1,44 @@
+{
+  "table_catalog": "raw_data",
+  "table_schema": "olist",
+  "table_name": "order_payments",
+  "table_type": "MANAGED",
+  "table_comment": "Contém informações sobre como o cliente pagou pelo pedido. Um pedido pode ter mais de um método de pagamento.",
+  "columns": [
+    {
+      "column_name": "order_id",
+      "ordinal_position": 0,
+      "data_type": "STRING",
+      "is_nullable": "YES",
+      "comment": "Chave estrangeira para a tabela de pedidos."
+    },
+    {
+      "column_name": "payment_sequential",
+      "ordinal_position": 1,
+      "data_type": "LONG",
+      "is_nullable": "YES",
+      "comment": "Sequência do pagamento, caso o cliente use mais de um método de pagamento para o mesmo pedido."
+    },
+    {
+      "column_name": "payment_type",
+      "ordinal_position": 2,
+      "data_type": "STRING",
+      "is_nullable": "YES",
+      "comment": "Método de pagamento escolhido, por exemplo: credit_card, boleto, voucher, debit_card."
+    },
+    {
+      "column_name": "payment_installments",
+      "ordinal_position": 3,
+      "data_type": "LONG",
+      "is_nullable": "YES",
+      "comment": "Número de parcelas escolhidas pelo cliente."
+    },
+    {
+      "column_name": "payment_value",
+      "ordinal_position": 4,
+      "data_type": "DOUBLE",
+      "is_nullable": "YES",
+      "comment": "Valor total pago ou valor da parcela, se houver múltiplos pagamentos."
+    }
+  ]
+}

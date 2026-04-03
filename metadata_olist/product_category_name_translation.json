@@ -1,0 +1,23 @@
+{
+  "table_catalog": "raw_data",
+  "table_schema": "olist",
+  "table_name": "product_category_name_translation",
+  "table_type": "MANAGED",
+  "table_comment": "Tabela auxiliar que traduz os nomes das categorias de produtos do português para o inglês.",
+  "columns": [
+    {
+      "column_name": "product_category_name",
+      "ordinal_position": 0,
+      "data_type": "STRING",
+      "is_nullable": "YES",
+      "comment": "Nome da categoria do produto em português. Chave de ligação com a tabela de produtos."
+    },
+    {
+      "column_name": "product_category_name_english",
+      "ordinal_position": 1,
+      "data_type": "STRING",
+      "is_nullable": "YES",
+      "comment": "Nome da categoria do produto traduzido para o inglês."
+    }
+  ]
+}

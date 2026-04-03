@@ -1,0 +1,44 @@
+{
+  "table_catalog": "raw_data",
+  "table_schema": "olist",
+  "table_name": "customers",
+  "table_type": "MANAGED",
+  "table_comment": "Contém informações sobre o cliente e sua localização. No sistema da Olist, cada pedido recebe um \\`customer_id\\` único, mesmo que seja o mesmo cliente comprando novamente. O \\`customer_unique_id\\` é o identificador real da pessoa.",
+  "columns": [
+    {
+      "column_name": "customer_id",
+      "ordinal_position": 0,
+      "data_type": "STRING",
+      "is_nullable": "YES",
+      "comment": "Chave primária do cliente para o pedido específico. Cada pedido tem um `customer_id` único. "
+    },
+    {
+      "column_name": "customer_unique_id",
+      "ordinal_position": 1,
+      "data_type": "STRING",
+      "is_nullable": "YES",
+      "comment": "Identificador único do cliente (uma pessoa pode ter vários `customer_id` se fizer várias compras)."
+    },
+    {
+      "column_name": "customer_zip_code_prefix",
+      "ordinal_position": 2,
+      "data_type": "STRING",
+      "is_nullable": "YES",
+      "comment": "Primeiros 5 dígitos do CEP do cliente."
+    },
+    {
+      "column_name": "customer_city",
+      "ordinal_position": 3,
+      "data_type": "STRING",
+      "is_nullable": "YES",
+      "comment": "Cidade de residência do cliente."
+    },
+    {
+      "column_name": "customer_state",
+      "ordinal_position": 4,
+      "data_type": "STRING",
+      "is_nullable": "YES",
+      "comment": "Estado (UF) de residência do cliente."
+    }
+  ]
+}
